@@ -1,0 +1,28 @@
+from groq import Groq
+
+key = input("Paste your Groq key: ").strip()
+client = Groq(api_key=key)
+
+# Change this line to give the AI a different personality
+messages = [{"role": "system", "content": "You are a funny, helpful friend. Keep answers short."}]
+
+print("Chat with the AI! Type 'quit' to stop.")
+
+while True:
+    text = input("\nYou: ").strip()
+    if text.lower() == "quit":
+        break
+    if not text:
+        continue
+
+    messages.append({"role": "user", "content": text})
+    try:
+        reply = client.chat.completions.create(model="openai/gpt-oss-20b", messages=messages)
+    except Exception as error:
+        print("Something went wrong:", error)
+        messages.pop()
+        continue
+
+    answer = reply.choices[0].message.content
+    messages.append({"role": "assistant", "content": answer})
+    print("\nAI:", answer)
