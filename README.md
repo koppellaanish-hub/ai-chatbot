@@ -2,6 +2,8 @@
 
 A chatbot written in Python, with a web page and a terminal version. It sends your messages to an AI model through the [Groq](https://groq.com) API and remembers the conversation until you close it.
 
+**[Try it here](https://anish-ai-chatbot.onrender.com)** (it can take about a minute to wake up)
+
 ![The chat page](screenshot.png)
 
 ## Contents
