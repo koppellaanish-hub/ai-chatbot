@@ -1,6 +1,12 @@
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
 from groq import Groq
 
-key = input("Paste your Groq key: ").strip()
+# Get the key from the .env file, or ask for it if there isn't one
+load_dotenv(Path(__file__).with_name(".env"))
+key = os.getenv("GROQ_API_KEY") or input("Paste your Groq key: ").strip()
 client = Groq(api_key=key)
 
 # Change this line to give the AI a different personality

@@ -1,0 +1,7 @@
+# Keep the API key off GitHub
+.env
+.streamlit/secrets.toml
+
+__pycache__/
+venv/
+.venv/
