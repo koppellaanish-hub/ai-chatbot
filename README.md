@@ -8,6 +8,7 @@ A chatbot written in Python, with a web page and a terminal version. It sends yo
 
 - [Features](#features)
 - [Run it](#run-it)
+- [Put it online](#put-it-online)
 - [How it works](#how-it-works)
 - [Files](#files)
 - [Make it your own](#make-it-your-own)
@@ -56,6 +57,12 @@ python -m streamlit run app.py
 
 This opens the web page. To chat in the terminal instead, run `python chatbot.py` and type `quit` to stop.
 
+## Put it online
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/koppellaanish-hub/ai-chatbot)
+
+This makes your own copy on [Render](https://render.com), which has a free plan. Paste your Groq key when it asks for `GROQ_API_KEY`. Everyone who uses your copy shares that key's free limit, but they can't see the key.
+
 ## How it works
 
 The AI doesn't remember anything between messages, so the program does the remembering. It keeps the whole chat in a list called `messages` and sends all of it every time.
@@ -89,6 +96,7 @@ If something goes wrong in step 2, it prints the error and takes your message ba
 | `setup_key.py` | Saves your key in `.env` |
 | `.env.example` | Shows what `.env` should look like |
 | `.gitignore` | Keeps `.env` off GitHub |
+| `render.yaml` | Settings for putting it online |
 | `.streamlit/config.toml` | The web page's colors |
 
 ## Make it your own
