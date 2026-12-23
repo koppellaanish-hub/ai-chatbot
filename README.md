@@ -1,6 +1,6 @@
 # AI Chatbot
 
-Meet **Buckets**, a coding buddy who loves basketball. It's a chatbot that runs in the terminal, written in Python. It sends your messages to an AI model through the [Groq](https://groq.com) API and remembers the conversation until you quit.
+A chatbot that runs in the terminal, written in Python. It sends your messages to an AI model through the [Groq](https://groq.com) API and remembers the conversation until you quit.
 
 ## Contents
 
@@ -15,10 +15,8 @@ Meet **Buckets**, a coding buddy who loves basketball. It's a chatbot that runs 
 
 ## Features
 
-- Learns your name and remembers what you said earlier in the chat
-- Helps with Python, Java and USACO practice, giving hints before full answers
-- Explains things with NBA comparisons
-- Has a personality you can rewrite in plain English
+- Remembers what you said earlier in the chat
+- Has a personality you can change in one line
 - Keeps running if a message fails
 - Short enough to read in a minute, with only one library to install
 
@@ -35,7 +33,7 @@ python chatbot.py
 
 On a Mac, use `python3` instead of `python`.
 
-Paste your key and type your name when it asks, then start chatting. Type `quit` to stop.
+Paste your key when it asks, then start chatting. Type `quit` to stop.
 
 ## How it works
 
@@ -59,13 +57,11 @@ If something goes wrong in step 2, it prints the error and takes your message ba
 
 ## Make it your own
 
-**Personality:** edit the `personality` text near the top of `chatbot.py`. For example:
+**Personality:** edit the `system` message near the top of `chatbot.py`. For example:
 
 ```python
-personality = f"You are a strict but caring gym coach. You are talking to {name}."
+messages = [{"role": "system", "content": "You are a strict but caring gym coach."}]
 ```
-
-If you change the bot's name, change `Buckets` in the two `print` lines too.
 
 **Model:** it uses `openai/gpt-oss-20b`. To try another one, change the `model` name to one from [Groq's list](https://console.groq.com/docs/models).
 
@@ -86,7 +82,6 @@ An API key works like a password. The program asks for it each time and never sa
 
 - It forgets the chat when you quit.
 - Long chats use up the free limit faster, because the whole chat is sent every time.
-- It can't look up live scores or news.
 - The AI can be wrong, so check anything important.
 - The key shows on the screen when you paste it.
 
